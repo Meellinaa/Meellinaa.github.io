@@ -1,7 +1,10 @@
-// Selected Work: the same six projects, photos and wording as the GitHub profile README.
+// Selected Work: CardGuard, then the same six projects photos and wording as the GitHub profile README.
 const GH = 'https://github.com/Meellinaa/';
 
 const PROJECTS = [
+  { href: 'cardguard/', title: 'CardGuard', img: 'cardguard/img/wallet.jpg', pos: 'left center',
+    desc: 'A desktop app for issuing company virtual cards and checking every purchase against Finance\'s rules. Six design patterns and 230 unit tests.',
+    tags: ['C++17', 'Qt 6', 'GoogleTest'] },
   { repo: 'StemSlice', title: 'StemSlice', photo: 'conch.jpg', pos: 'center 12%',
     desc: 'AI DJ engine that splits songs into vocals, drums, bass and melody, then blends them into seamless, beatmatched transitions.',
     tags: ['Python', 'Demucs', 'Librosa', 'FastAPI'] },
@@ -26,8 +29,8 @@ function card(p, i) {
   const num = String(i + 1).padStart(2, '0');
   const tags = p.tags.map(t => `<span class="proj-chip">${t}</span>`).join('');
   return `
-    <a class="proj-card" href="${GH}${p.repo}" target="_blank" rel="noopener">
-      <div class="proj-photo" style="background-image:url('photos/${p.photo}');background-position:${p.pos}">
+    <a class="proj-card" href="${p.href || GH + p.repo}"${p.href ? '' : ' target="_blank" rel="noopener"'}>
+      <div class="proj-photo" style="background-image:url('${p.img || 'photos/' + p.photo}');background-position:${p.pos}">
         <span class="proj-num">${num}</span>
         <span class="proj-go" aria-hidden="true">↗</span>
       </div>
