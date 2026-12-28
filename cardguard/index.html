@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CardGuard — Melina Fathidashtaki</title>
+  <meta name="description" content="CardGuard: a C++17 / Qt 6 desktop app for issuing and controlling company virtual cards, built with six design patterns and 230 unit tests." />
+  <meta name="theme-color" content="#0d1b2a" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=DM+Sans:wght@400..700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --navy:#0d1b2a; --deep:#1b263b; --sky:#c8d9e6; --ink:#eaf2f8; --muted:#98b4c7; --accent:#ecdcbc; --r:12px; }
+    * { box-sizing: border-box; min-width: 0; }
+    body { margin: 0; background: var(--navy); color: var(--ink); font: 17px/1.6 'DM Sans', system-ui, sans-serif; overflow-x: clip; }
+    a { color: var(--accent); }
+    h1, h2, h3 { font-family: 'Space Grotesk', system-ui, sans-serif; line-height: 1.1; text-wrap: balance; margin: 0; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 max(18px, env(safe-area-inset-left)); }
+    nav { padding: 22px 0; }
+    nav a { text-decoration: none; color: var(--muted); font-size: 15px; }
+    nav a:hover { color: var(--ink); }
+    header { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: center; padding: 30px 0 60px; }
+    h1 { font-size: clamp(40px, 6vw, 64px); }
+    .lede { color: var(--sky); font-size: 19px; margin: 18px 0 26px; max-width: 32em; }
+    .meta { color: var(--muted); font-size: 15px; margin: 0 0 24px; }
+    .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { display: inline-block; padding: 12px 22px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 15px; }
+    .btn.solid { background: var(--accent); color: var(--navy); }
+    .btn.line { border: 1px solid rgba(234,242,248,.35); color: var(--ink); }
+    .btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+    .note { color: var(--muted); font-size: 14px; margin-top: 12px; }
+    figure { margin: 0; }
+    figure img { width: 100%; height: auto; display: block; border-radius: var(--r); box-shadow: 0 30px 60px rgba(0,0,0,.45); }
+    figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; }
+    section { padding: 60px 0; border-top: 1px solid rgba(234,242,248,.1); }
+    h2 { font-size: clamp(28px, 4vw, 38px); margin-bottom: 22px; }
+    .figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 8px; }
+    .figures div { background: var(--deep); border-radius: var(--r); padding: 18px; }
+    .figures b { display: block; font: 700 34px 'Space Grotesk', sans-serif; color: var(--accent); }
+    .figures span { color: var(--muted); font-size: 15px; }
+    .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+    .patterns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .patterns div { background: var(--deep); border-radius: var(--r); padding: 20px; }
+    .patterns h3 { font-size: 19px; margin-bottom: 6px; color: var(--accent); }
+    .patterns p { margin: 0; color: var(--sky); font-size: 15px; }
+    ul.stack { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+    ul.stack li { border: 1px solid rgba(234,242,248,.25); border-radius: 999px; padding: 4px 14px; font-size: 14px; color: var(--sky); }
+    footer { padding: 40px 0 60px; color: var(--muted); font-size: 14px; border-top: 1px solid rgba(234,242,248,.1); }
+    @media (max-width: 820px) {
+      header, .gallery { grid-template-columns: minmax(0, 1fr); }
+      .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .patterns { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav><a href="../#work">← Back to all projects</a></nav>
+
+    <header>
+      <div>
+        <h1>CardGuard</h1>
+        <p class="lede">A desktop app that lets a company issue virtual cards to employees and keep every purchase within the rules Finance sets.</p>
+        <p class="meta">C++17 · Qt 6 · Team project with Nikol Baider, CS 3307 at Western University, Fall 2026</p>
+        <div class="btns">
+          <a class="btn solid" href="CardGuard-app.zip">Download for Mac (34 MB)</a>
+          <a class="btn line" href="#screens">See the screens</a>
+        </div>
+        <p class="note">For Apple-chip Macs on macOS 15 or later. It opens with sample cards already loaded. The first time, macOS may block it: open System Settings → Privacy &amp; Security and click Open Anyway.</p>
+      </div>
+      <figure>
+        <img src="img/wallet.jpg" alt="CardGuard's card wallet: a stack of virtual cards on the left and the selected card with its limit, spending and purchase history on the right" width="1360" height="860" />
+      </figure>
+    </header>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <h2>How it works</h2>
+      <div class="figures">
+        <div><b>3</b><span>roles: Employee, Manager and Finance, each with their own screens</span></div>
+        <div><b>3</b><span>card types: single-use, merchant-locked and monthly subscription</span></div>
+        <div><b>6</b><span>spending rules checked in order on every purchase</span></div>
+        <div><b>230</b><span>GoogleTest and Google Mock unit tests, all passing</span></div>
+      </div>
+      <p>An employee requests a card with a purpose, a limit and an end date. A manager approves or rejects it. Finance sets each card type's per-purchase maximum, its allowance and which categories are blocked. Every purchase runs through the rules and is approved or declined with the name of the rule that failed. Three declines in a row suspend the card and alert the manager, and Finance can see every decline by rule over any date range.</p>
+    </div>
+  </section>
+
+  <section id="screens">
+    <div class="wrap">
+      <h2>The screens</h2>
+      <div class="gallery">
+        <figure><img src="img/roles.jpg" alt="Role picker with three photo panels for Employee, Manager and Finance" loading="lazy" width="1360" height="860" /><figcaption>Pick a role to sign in. Each person only sees the screens for their role.</figcaption></figure>
+        <figure><img src="img/request.jpg" alt="Request form with a live preview of the new card" loading="lazy" width="1360" height="860" /><figcaption>Requesting a card. The preview updates as you type and warns before a request goes over the Finance ceiling.</figcaption></figure>
+        <figure><img src="img/declined.jpg" alt="Purchase simulation showing a declined stamp and the rule that failed" loading="lazy" width="1360" height="860" /><figcaption>Simulating a purchase. A decline names the rule that stopped it.</figcaption></figure>
+        <figure><img src="img/review.jpg" alt="Manager card review with filters, card list and actions" loading="lazy" width="1360" height="860" /><figcaption>Managers approve, reject, suspend, reactivate or cancel cards, with a written reason.</figcaption></figure>
+        <figure><img src="img/policy.jpg" alt="Finance spending policy with limits per card type and blocked category tiles" loading="lazy" width="1360" height="860" /><figcaption>Finance sets the limits for each card type and blocks categories with one click.</figcaption></figure>
+        <figure><img src="img/reports.jpg" alt="Finance report with declines by rule as a bar chart and a list of each decline" loading="lazy" width="1360" height="860" /><figcaption>The decline report: which rules stop the most purchases, between any two dates.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Design patterns</h2>
+      <div class="patterns">
+        <div><h3>State</h3><p>A card is Pending, Active, Suspended, Closed, Rejected or Expired. Each state allows only its own actions.</p></div>
+        <div><h3>Strategy</h3><p>Each spending rule is its own class, so a new rule can be added without touching the others.</p></div>
+        <div><h3>Observer</h3><p>Card events reach the audit log and the manager's alerts without the card knowing who listens.</p></div>
+        <div><h3>Factory Method</h3><p>One creator per card type builds the right kind of card from a request.</p></div>
+        <div><h3>Builder</h3><p>A spending policy is assembled step by step, then checked once before it is used.</p></div>
+        <div><h3>Prototype</h3><p>Card states clone themselves, so a card can be copied safely.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Built with</h2>
+      <ul class="stack"><li>C++17</li><li>Qt 6 Widgets</li><li>CMake</li><li>GoogleTest</li><li>Google Mock</li><li>JSON storage</li><li>UML</li></ul>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">The source code is in a private course repository. <a href="../">Melina Fathidashtaki</a></div>
+  </footer>
+</body>
+</html>
